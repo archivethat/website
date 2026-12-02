@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Archive That - A visual archive.">
+
+  <title>Archive That</title>
+
+  <!-- Adobe Fonts : Neue Haas Grotesk -->
+  <link rel="stylesheet" href="https://use.typekit.net/hvi0rzq.css">
+
+  <style>
+    /* =========================
+       RESET
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #000000;
+
+      font-family:
+        "neue-haas-grotesk-display",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+      font-size: 14px;
+      font-weight: 400;
+
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+      width: 100%;
+      padding: 37px 3.75vw 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+
+      font-size: 18px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .breadcrumb a:hover {
+      opacity: 0.5;
+    }
+
+    .breadcrumb .slash {
+      font-size: 17px;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      font-size: 18px;
+    }
+
+    .header-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-icons a:hover {
+      opacity: 0.5;
+    }
+
+    .home-icon {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+
+    /* =========================
+       MAIN CONTENT
+    ========================= */
+
+    .main {
+      margin: 149px 3.75vw 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 372px 185px;
+      column-gap: 51px;
+      align-items: start;
+    }
+
+
+    /* TEXT */
+
+    .text-column {
+      width: 100%;
+    }
+
+    .text-section {
+      margin-bottom: 46px;
+    }
+
+    .text-section h2 {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.2;
+
+      margin-bottom: 5px;
+    }
+
+    .text-section p {
+      font-size: 9px;
+      font-weight: 400;
+      line-height: 1.16;
+      letter-spacing: -0.12px;
+    }
+
+
+    /* IMAGE */
+
+    .visual-column {
+      width: 185px;
+    }
+
+    .visual-placeholder {
+      width: 185px;
+      aspect-ratio: 185 / 163;
+
+      background-color: #f0f0ee;
+      overflow: hidden;
+    }
+
+    .visual-placeholder img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      margin-top: 110px;
+    }
+
+    .contact-section {
+      margin-bottom: 22px;
+    }
+
+    .contact-section h2 {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.2;
+
+      margin-bottom: 5px;
+    }
+
+    .contact-section p,
+    .contact-section a {
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .contact-section a:hover {
+      opacity: 0.5;
+    }
+
+
+    /* INSTAGRAM ICON */
+
+    .instagram-icon {
+      width: 19px;
+      height: 19px;
+
+      border: 1px solid #34465a;
+      border-radius: 5px;
+
+      margin-top: 10px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .instagram-icon::before {
+      content: "";
+
+      width: 9px;
+      height: 9px;
+
+      border: 1px solid #34465a;
+      border-radius: 50%;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footer {
+      margin: 62px 3.75vw 0;
+      padding-bottom: 80px;
+    }
+
+    .copyright {
+      font-size: 9px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+
+    /* =========================
+       TABLET
+    ========================= */
+
+    @media (max-width: 768px) {
+
+      .header {
+        padding: 30px 4vw 0;
+      }
+
+      .breadcrumb {
+        gap: 9px;
+        font-size: 15px;
+      }
+
+      .breadcrumb .slash {
+        font-size: 14px;
+      }
+
+      .header-icons {
+        font-size: 16px;
+        gap: 8px;
+      }
+
+      .main {
+        margin: 110px 4vw 0;
+      }
+
+      .intro-grid {
+        grid-template-columns: minmax(0, 1fr) 160px;
+        column-gap: 30px;
+      }
+
+      .visual-column,
+      .visual-placeholder {
+        width: 160px;
+      }
+
+      .contact {
+        margin-top: 90px;
+      }
+
+      .footer {
+        margin-left: 4vw;
+        margin-right: 4vw;
+      }
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 480px) {
+
+      .header {
+        padding: 24px 20px 0;
+        align-items: flex-start;
+      }
+
+      .breadcrumb {
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .breadcrumb .slash {
+        font-size: 12px;
+      }
+
+      .header-icons {
+        gap: 7px;
+        font-size: 14px;
+      }
+
+      .home-icon {
+        width: 14px;
+        height: 14px;
+      }
+
+      .main {
+        margin: 100px 20px 0;
+      }
+
+      .intro-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+      }
+
+      .text-section {
+        margin-bottom: 35px;
+      }
+
+      .text-section h2 {
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+
+      .text-section p {
+        font-size: 11px;
+        line-height: 1.25;
+        letter-spacing: 0;
+      }
+
+      .visual-column {
+        width: 100%;
+        max-width: 260px;
+      }
+
+      .visual-placeholder {
+        width: 100%;
+        aspect-ratio: 185 / 163;
+      }
+
+      .contact {
+        margin-top: 100px;
+      }
+
+      .contact-section {
+        margin-bottom: 25px;
+      }
+
+      .contact-section h2 {
+        font-size: 13px;
+      }
+
+      .contact-section p,
+      .contact-section a {
+        font-size: 10px;
+      }
+
+      .footer {
+        margin: 70px 20px 0;
+        padding-bottom: 40px;
+      }
+
+      .copyright {
+        font-size: 9px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+
+  <header class="header">
+
+    <nav class="breadcrumb">
+      <a href="#">Archive That</a>
+      <span class="slash">/</span>
+      <a href="#">Archive That Little</a>
+      <span class="slash">/</span>
+      <a href="#">Shop</a>
+    </nav>
+
+    <div class="header-icons">
+
+      <!-- HOME -->
+      <a href="#" aria-label="Home">
+        <svg
+          class="home-icon"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          xmlns="http://www.w3.org/2000/svg">
+
+          <path d="M12 3L2 11H5V21H10V15H14V21H19V11H22L12 3Z"/>
+
+        </svg>
+      </a>
+
+      <!-- CONTACT -->
+      <a href="mailto:at.archivethat@gmail.com"
+         aria-label="Contact">
+        @
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       MAIN
+  ========================= -->
+
+  <main class="main">
+
+    <div class="intro-grid">
+
+      <!-- TEXT COLUMN -->
+
+      <div class="text-column">
+
+        <section class="text-section">
+
+          <h2>Archive That</h2>
+
+          <p>
+            Lorem Ipsum is simply dummy text of the printing and typesetting
+            industry. Lorem Ipsum has been the industry's standard dummy text
+            ever since 1966, when designer as Letraset and James Mosley, the
+            librarian at St Bride Printing Library in London, took a 1914
+            Cicero translation and scrambled it to make dummy text for
+            Letraset's Body Type sheets. It has survived not only many
+            decades, but also the leap into electronic typesetting, remaining
+            essentially unchanged. It was popularised thanks to those sheets
+            and more recently with desktop publishing software like Aldus
+            PageMaker and Microsoft Word including versions of Lorem Ipsum.
+          </p>
+
+        </section>
+
+
+        <section class="text-section">
+
+          <h2>Archive That Little</h2>
+
+          <p>
+            Lorem Ipsum is simply dummy text of the printing and typesetting
+            industry. Lorem Ipsum has been the industry's standard dummy text
+            ever since 1966, when designer as Letraset and James Mosley, the
+            librarian at St Bride Printing Library in London, took a 1914
+            Cicero translation and scrambled it to make dummy text for
+            Letraset's Body Type sheets. It has survived not only many
+            decades, but also the leap into electronic typesetting, remaining
+            essentially unchanged. It was popularised thanks to those sheets
+            and more recently with desktop publishing software like Aldus
+            PageMaker and Microsoft Word including versions of Lorem Ipsum.
+          </p>
+
+        </section>
+
+      </div>
+
+
+      <!-- IMAGE COLUMN -->
+
+      <div class="visual-column">
+
+        <div class="visual-placeholder">
+
+          <!-- INSERT IMAGE HERE -->
+
+          <!--
+          <img
+            src="images/archive-image.jpg"
+            alt="Archive That">
+          -->
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section class="contact">
+
+      <div class="contact-section">
+
+        <h2>E-mail</h2>
+
+        <a href="mailto:at.archivethat@gmail.com">
+          at.archivethat@gmail.com
+        </a>
+
+      </div>
+
+
+      <div class="contact-section">
+
+        <h2>Instagram</h2>
+
+        <p>
+          <a
+            href="https://www.instagram.com/archive_that/"
+            target="_blank"
+            rel="noopener noreferrer">
+            @archive_that
+          </a>
+        </p>
+
+        <p>
+          <a
+            href="https://www.instagram.com/archivethatlittle/"
+            target="_blank"
+            rel="noopener noreferrer">
+            @archivethatlittle
+          </a>
+        </p>
+
+        <a
+          href="https://www.instagram.com/archive_that/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="instagram-icon"
+          aria-label="Instagram">
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer class="footer">
+
+    <p class="copyright">
+      ©2024-2027. ARCHIVE THAT. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
