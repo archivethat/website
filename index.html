@@ -1,572 +1,323 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Archive That - A visual archive.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visual archive">
+  <title>Lorem ipsum dolor sit amet</title>
 
-  <title>Archive That</title>
-
-  <!-- Adobe Fonts : Neue Haas Grotesk -->
-  <link rel="stylesheet" href="https://use.typekit.net/hvi0rzq.css">
+  <!-- Google Fonts: Inter (무료 웹폰트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================
-       RESET
-    ========================= */
+    :root {
+      --ink: #080808;
+      --accent: #cf1f2d;
+      --paper: #ffffff;
+      --rule-width: 2px;
+
+      /* 1440px 화면 기준: 전체 레이아웃 920px, 실제 이미지 열 810px */
+      --layout-width: min(64vw, 920px);
+      --column-width: calc(var(--layout-width) - 110px);
+      --column-left: max(24px, calc((100vw - var(--layout-width)) / 2));
+    }
 
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
     }
 
     html {
+      background: var(--paper);
       scroll-behavior: smooth;
     }
 
     body {
-      background-color: #ffffff;
-      color: #000000;
-
-      font-family:
-        "neue-haas-grotesk-display",
-        "Helvetica Neue",
-        Arial,
-        sans-serif;
-
-      font-size: 14px;
-      font-weight: 500;
-
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-
-    /* =========================
-       HEADER
-    ========================= */
-
-    .header {
+    /* 상단 텍스트 영역 전체를 스크롤 중에도 상단에 유지 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       width: 100%;
-      padding: 37px 3.75vw 0;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: var(--paper);
     }
 
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 13px;
+    .title-bar {
+      padding: clamp(18px, 1.9vw, 28px) 0 clamp(22px, 2.15vw, 31px);
+      border-bottom: var(--rule-width) solid var(--ink);
+    }
 
-      font-size: 18px;
-      line-height: 1.2;
+    .title-inner {
+      width: var(--column-width);
+      margin-left: var(--column-left);
+      padding-left: 6px;
+    }
+
+    .site-title {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(36px, 4.5vw, 65px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.06em;
       white-space: nowrap;
     }
 
-    .breadcrumb a:hover {
-      opacity: 0.5;
-    }
-
-    .breadcrumb .slash {
-      font-size: 17px;
-    }
-
-    .header-icons {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-
-      font-size: 18px;
-    }
-
-    .header-icons a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header-icons a:hover {
-      opacity: 0.5;
-    }
-
-    .home-icon {
-      width: 17px;
-      height: 17px;
-      display: block;
-    }
-
-
-    /* =========================
-       MAIN CONTENT
-    ========================= */
-
-    .main {
-      margin: 149px 3.75vw 0;
-    }
-
-    .intro-grid {
+    .info-row {
       display: grid;
-      grid-template-columns: 372px 185px;
-      column-gap: 51px;
-      align-items: start;
+      grid-template-columns: repeat(3, clamp(125px, 10.8vw, 155px)) minmax(0, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+      width: var(--column-width);
+      margin-left: var(--column-left);
+      padding-top: clamp(6px, 0.6vw, 9px);
     }
 
-
-    /* TEXT */
-
-    .text-column {
-      width: 100%;
+    .info-item h2,
+    .header-links a {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: clamp(17px, 1.55vw, 22px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.055em;
     }
 
-    .text-section {
-      margin-bottom: 46px;
+    .info-item p {
+      max-width: 100%;
+      margin: 0;
+      font-size: clamp(12px, 1.18vw, 17px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+      overflow-wrap: anywhere;
     }
 
-    .text-section h2 {
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.2;
-
-      margin-bottom: 5px;
-    }
-
-    .text-section p {
-      font-size: 9px;
-      font-weight: 500;
-      line-height: 1.16;
-      letter-spacing: -0.12px;
-    }
-
-
-    /* IMAGE */
-
-    .visual-column {
-      width: 185px;
-    }
-
-    .visual-placeholder {
-      width: 185px;
-      aspect-ratio: 185 / 163;
-
-      background-color: #f0f0ee;
-      overflow: hidden;
-    }
-
-    .visual-placeholder img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-
-    /* =========================
-       CONTACT
-    ========================= */
-
-    .contact {
-      margin-top: 110px;
-    }
-
-    .contact-section {
-      margin-bottom: 22px;
-    }
-
-    .contact-section h2 {
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.2;
-
-      margin-bottom: 5px;
-    }
-
-    .contact-section p,
-    .contact-section a {
-      font-size: 9px;
-      line-height: 1.4;
-    }
-
-    .contact-section a:hover {
-      opacity: 0.5;
-    }
-
-
-    /* INSTAGRAM ICON */
-
-    .instagram-icon {
-      width: 19px;
-      height: 19px;
-
-      border: 1px solid #34465a;
-      border-radius: 5px;
-
-      margin-top: 10px;
-
+    .header-links {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
     }
 
-    .instagram-icon::before {
-      content: "";
+    .header-links a {
+      display: inline-block;
+      text-decoration: none;
+      transition: opacity 160ms ease;
+    }
 
-      width: 9px;
-      height: 9px;
+    .header-links a:hover,
+    .instagram-link:hover {
+      opacity: 0.62;
+    }
 
-      border: 1px solid #34465a;
+    /* 현재 시안의 검은 원을 인스타그램 링크 버튼으로 사용 */
+    .instagram-link {
+      display: block;
+      width: clamp(25px, 2.1vw, 34px);
+      height: clamp(25px, 2.1vw, 34px);
+      margin-top: 2px;
       border-radius: 50%;
+      background: var(--ink);
+      transition: opacity 160ms ease;
     }
 
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    .footer {
-      margin: 62px 3.75vw 0;
-      padding-bottom: 80px;
+    .main-content {
+      width: var(--column-width);
+      margin-top: clamp(22px, 2.1vw, 30px);
+      margin-left: var(--column-left);
     }
 
-    .copyright {
-      font-size: 9px;
-      font-weight: 400;
-      line-height: 1.4;
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
     }
 
-
-    /* =========================
-       TABLET
-    ========================= */
-
-    @media (max-width: 768px) {
-
-      .header {
-        padding: 30px 4vw 0;
-      }
-
-      .breadcrumb {
-        gap: 9px;
-        font-size: 15px;
-      }
-
-      .breadcrumb .slash {
-        font-size: 14px;
-      }
-
-      .header-icons {
-        font-size: 16px;
-        gap: 8px;
-      }
-
-      .main {
-        margin: 110px 4vw 0;
-      }
-
-      .intro-grid {
-        grid-template-columns: minmax(0, 1fr) 160px;
-        column-gap: 30px;
-      }
-
-      .visual-column,
-      .visual-placeholder {
-        width: 160px;
-      }
-
-      .contact {
-        margin-top: 90px;
-      }
-
-      .footer {
-        margin-left: 4vw;
-        margin-right: 4vw;
-      }
+    .gallery-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
     }
 
+    .site-footer {
+      width: 82%;
+      margin-top: clamp(72px, 7.5vw, 108px);
+      margin-bottom: 36px;
+      font-size: clamp(8px, 0.68vw, 10px);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.055em;
+    }
 
-    /* =========================
-       MOBILE
-    ========================= */
+    .site-footer p {
+      margin: 0;
+    }
 
-    @media (max-width: 480px) {
-
-      .header {
-        padding: 24px 20px 0;
-        align-items: flex-start;
+    /* 태블릿·모바일: 좌우 여백을 줄이고 제목은 화면 안에서 줄바꿈 */
+    @media (max-width: 900px) {
+      :root {
+        --column-width: calc(100vw - 40px);
+        --column-left: 20px;
       }
 
-      .breadcrumb {
-        gap: 6px;
-        font-size: 12px;
+      .title-bar {
+        padding: 18px 0 20px;
       }
 
-      .breadcrumb .slash {
-        font-size: 12px;
+      .title-inner {
+        padding-left: 0;
       }
 
-      .header-icons {
-        gap: 7px;
-        font-size: 14px;
+      .site-title {
+        font-size: clamp(30px, 6.3vw, 52px);
+        line-height: 1.05;
+        white-space: normal;
       }
 
-      .home-icon {
-        width: 14px;
-        height: 14px;
+      .info-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(58px, 0.72fr);
+        gap: clamp(9px, 2vw, 18px);
+        padding-top: 9px;
       }
 
-      .main {
-        margin: 100px 20px 0;
+      .info-item h2,
+      .header-links a {
+        font-size: clamp(14px, 2.2vw, 19px);
       }
 
-      .intro-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 35px;
+      .info-item p {
+        font-size: clamp(10px, 1.8vw, 14px);
       }
 
-      .text-section {
-        margin-bottom: 35px;
-      }
-
-      .text-section h2 {
-        font-size: 13px;
-        margin-bottom: 6px;
-      }
-
-      .text-section p {
-        font-size: 11px;
-        line-height: 1.25;
-        letter-spacing: 0;
-      }
-
-      .visual-column {
-        width: 100%;
-        max-width: 260px;
-      }
-
-      .visual-placeholder {
-        width: 100%;
-        aspect-ratio: 185 / 163;
-      }
-
-      .contact {
-        margin-top: 100px;
-      }
-
-      .contact-section {
-        margin-bottom: 25px;
-      }
-
-      .contact-section h2 {
-        font-size: 13px;
-      }
-
-      .contact-section p,
-      .contact-section a {
-        font-size: 10px;
-      }
-
-      .footer {
-        margin: 70px 20px 0;
-        padding-bottom: 40px;
-      }
-
-      .copyright {
+      .site-footer {
+        width: 90%;
+        margin-top: 64px;
         font-size: 9px;
       }
     }
 
+    @media (max-width: 480px) {
+      :root {
+        --column-width: calc(100vw - 32px);
+        --column-left: 16px;
+      }
+
+      .title-bar {
+        padding-top: 15px;
+        padding-bottom: 16px;
+      }
+
+      .site-title {
+        font-size: clamp(27px, 7.2vw, 35px);
+      }
+
+      .info-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(48px, 0.62fr);
+        gap: 8px;
+        padding-top: 8px;
+      }
+
+      .info-item h2,
+      .header-links a {
+        margin-bottom: 5px;
+        font-size: 13px;
+      }
+
+      .info-item p {
+        font-size: 10px;
+        line-height: 1.15;
+      }
+
+      .instagram-link {
+        width: 24px;
+        height: 24px;
+      }
+
+      .main-content {
+        margin-top: 18px;
+      }
+
+      .site-footer {
+        margin-top: 48px;
+        margin-bottom: 24px;
+        font-size: 8px;
+      }
+    }
   </style>
 </head>
-
 <body>
-
-  <!-- =========================
-       HEADER
-  ========================= -->
-
-  <header class="header">
-
-    <nav class="breadcrumb">
-      <a href="#">Archive That</a>
-      <span class="slash">/</span>
-      <a href="#">Archive That Little</a>
-      <span class="slash">/</span>
-      <a href="#">Shop</a>
-    </nav>
-
-    <div class="header-icons">
-
-      <!-- HOME -->
-      <a href="#" aria-label="Home">
-        <svg
-          class="home-icon"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg">
-
-          <path d="M12 3L2 11H5V21H10V15H14V21H19V11H22L12 3Z"/>
-
-        </svg>
-      </a>
-
-      <!-- CONTACT -->
-      <a href="mailto:at.archivethat@gmail.com"
-         aria-label="Contact">
-        @
-      </a>
-
+  <header class="site-header">
+    <div class="title-bar">
+      <div class="title-inner">
+        <h1 class="site-title">Lorem ipsum dolor sit amet, a</h1>
+      </div>
     </div>
 
-  </header>
+    <div class="info-row">
+      <section class="info-item" aria-label="Introduction one">
+        <h2>Lorem ipsum</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed</p>
+      </section>
 
+      <section class="info-item" aria-label="Introduction two">
+        <h2>Lorem ipsum</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed</p>
+      </section>
 
-  <!-- =========================
-       MAIN
-  ========================= -->
+      <section class="info-item" aria-label="Introduction three">
+        <h2>Lorem ipsum</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed</p>
+      </section>
 
-  <main class="main">
-
-    <div class="intro-grid">
-
-      <!-- TEXT COLUMN -->
-
-      <div class="text-column">
-
-        <section class="text-section">
-
-          <h2>Archive That</h2>
-
-          <p>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since 1966, when designer as Letraset and James Mosley, the
-            librarian at St Bride Printing Library in London, took a 1914
-            Cicero translation and scrambled it to make dummy text for
-            Letraset's Body Type sheets. It has survived not only many
-            decades, but also the leap into electronic typesetting, remaining
-            essentially unchanged. It was popularised thanks to those sheets
-            and more recently with desktop publishing software like Aldus
-            PageMaker and Microsoft Word including versions of Lorem Ipsum.
-          </p>
-
-        </section>
-
-
-        <section class="text-section">
-
-          <h2>Archive That Little</h2>
-
-          <p>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy text
-            ever since 1966, when designer as Letraset and James Mosley, the
-            librarian at St Bride Printing Library in London, took a 1914
-            Cicero translation and scrambled it to make dummy text for
-            Letraset's Body Type sheets. It has survived not only many
-            decades, but also the leap into electronic typesetting, remaining
-            essentially unchanged. It was popularised thanks to those sheets
-            and more recently with desktop publishing software like Aldus
-            PageMaker and Microsoft Word including versions of Lorem Ipsum.
-          </p>
-
-        </section>
-
-      </div>
-
-
-      <!-- IMAGE COLUMN -->
-
-      <div class="visual-column">
-
-        <div class="visual-placeholder">
-
-          <!-- INSERT IMAGE HERE -->
-
-          <img
-            src="images/main-1.png"
-            alt="Archive That">
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- =========================
-         CONTACT
-    ========================= -->
-
-    <section class="contact">
-
-      <div class="contact-section">
-
-        <h2>E-mail</h2>
-
-        <a href="mailto:at.archivethat@gmail.com">
-          at.archivethat@gmail.com
+      <div class="header-links">
+        <!-- 연결할 주소로 href 값을 변경하세요. -->
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+          Lorem ipsum
         </a>
-
-      </div>
-
-
-      <div class="contact-section">
-
-        <h2>Instagram</h2>
-
-        <p>
-          <a
-            href="https://www.instagram.com/archive_that/"
-            target="_blank"
-            rel="noopener noreferrer">
-            @archive_that
-          </a>
-        </p>
-
-        <p>
-          <a
-            href="https://www.instagram.com/archivethatlittle/"
-            target="_blank"
-            rel="noopener noreferrer">
-            @archivethatlittle
-          </a>
-        </p>
-
         <a
-          href="https://www.instagram.com/archive_that/"
+          class="instagram-link"
+          href="https://www.instagram.com/your-account/"
           target="_blank"
           rel="noopener noreferrer"
-          class="instagram-icon"
-          aria-label="Instagram">
-        </a>
-
+          aria-label="Instagram"
+          title="Instagram"
+        ></a>
       </div>
+    </div>
+  </header>
 
-    </section>
+  <main class="main-content">
+    <section class="gallery" aria-label="Image archive">
+<section class="gallery" aria-label="Image archive">
+      <img
+        class="gallery-image"
+        src="./images/test.jpg"
+        alt="main"
+      >
+      <!-- 이미지가 더 필요하면 아래 구조를 복사해 이어 붙이세요.
+      <img
+        class="gallery-image"
+        src="/images/second-image.jpg"
+        alt="이미지 설명"
+      >
+      -->
+</section>
 
+    <footer class="site-footer">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut.
+      </p>
+    </footer>
   </main>
-
-
-  <!-- =========================
-       FOOTER
-  ========================= -->
-
-  <footer class="footer">
-
-    <p class="copyright">
-      ©2024-2027. ARCHIVE THAT. All rights reserved.
-    </p>
-
-  </footer>
-
 </body>
 </html>
