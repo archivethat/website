@@ -57,7 +57,7 @@
     /* Title */
 
     .title-bar {
-      padding: clamp(18px, 1.9vw, 28px) 0 clamp(22px, 2.15vw, 31px);
+      padding: 8px 0 0;
       border-bottom: var(--rule-width) solid var(--ink);
       overflow-x: clip;
     }
@@ -69,13 +69,13 @@
     }
 
     .site-title {
-      margin: 0;
+      margin: 0 0 5px;
       width: max-content;
       color: var(--accent);
       font-size: 6.7cqw;
       font-weight: 700;
       line-height: 1.03;
-      letter-spacing: -0.06em;
+      letter-spacing: -0.035em;
       white-space: nowrap;
     }
 
@@ -105,7 +105,7 @@
       font-size: clamp(17px, 1.55vw, 22px);
       font-weight: 700;
       line-height: 1.1;
-      letter-spacing: -0.055em;
+      letter-spacing: -0.03em;
       white-space: nowrap;
     }
 
@@ -115,7 +115,7 @@
       font-size: clamp(12px, 1.18vw, 17px);
       font-weight: 600;
       line-height: 1.12;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       white-space: nowrap;
     }
@@ -139,7 +139,8 @@
 
     .header-links a:hover,
     .instagram-link:hover {
-      opacity: 0.62;
+      opacity: 1;
+      color: var(--accent);
     }
 
     .instagram-link {
@@ -204,7 +205,7 @@
       font-size: clamp(11px, 1.02vw, 14.5px);
       font-weight: 700;
       line-height: 1.18;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.025em;
       text-align: left;
     }
 
@@ -217,7 +218,7 @@
       }
 
       .title-bar {
-        padding: 18px 0 20px;
+        padding: 8px 0 0;
       }
 
       .site-title {
@@ -225,7 +226,7 @@
       }
 
       .info-row {
-        padding-top: 9px; /* 중복 column-gap 제거 완료 */
+        padding-top: 9px;
       }
 
       .info-item h2,
@@ -249,45 +250,105 @@
 
     /* Mobile */
 
+    /* Mobile */
+
     @media (max-width: 480px) {
       :root {
-        --column-width: calc(100vw - 32px);
-        --column-left: 16px;
+        --column-width: calc(100vw - 12px);
+        --column-left: 6px;
       }
 
       .title-bar {
-        padding-top: 15px;
-        padding-bottom: 16px;
+        padding: 8px 0 0;
       }
 
       .info-row {
-        row-gap: 12px;
-        padding-top: 8px; /* 중복 column-gap 제거 완료 */
+        display: grid;
+        grid-template-columns: minmax(0, 2.15fr) minmax(0, 0.85fr);
+        column-gap: 12px;
+        row-gap: 0;
+        padding-top: 6px;
       }
 
-      .info-item h2,
-      .header-links a {
-        margin-bottom: 5px;
-        font-size: 13px;
+      /* ★ 여기 .info-item 과 ::after 부분 수정 ★ */
+      .info-item {
+        position: relative;
+        grid-column: 1;
+        display: grid;
+        grid-template-columns: minmax(76px, 0.92fr) minmax(0, 1.28fr);
+        column-gap: 8px;
+        align-items: start;
+        width: 100%;
+        padding: 2px 0 5px;
+      }
+
+      .info-item::after {
+        content: "";
+        position: absolute;
+        left: calc(-1 * var(--column-left)); /* 화면 왼쪽 끝(0px)에 선 시작점 고정 */
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: #d4d4d4;
+        pointer-events: none;
+      }
+
+      .info-item:last-of-type::after {
+        display: none;
+      }
+
+      .info-item h2 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.15;
+        white-space: nowrap;
       }
 
       .info-item p {
-        font-size: 10px;
-        line-height: 1.15;
+        margin: 0;
+        font-size: 9.5px;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      /* ★ 여기 .header-links 에 z-index / 배경 추가 ★ */
+      .header-links {
+        position: relative;
+        z-index: 1;
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-start;
+        margin-left: 0;
+        padding-top: 4px;
+        text-align: right;
+        background: var(--paper);
+      }
+
+      .header-links a {
+        margin-bottom: 6px;
+        font-size: 12px;
+        line-height: 1.1;
       }
 
       .instagram-link {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
       }
 
       .main-content {
-        margin-top: 28px;
+        margin-top: 15px;
       }
 
       .site-footer {
-        margin-top: 56px;
-        margin-bottom: 32px;
+        margin-top: 30px;
+        margin-bottom: 15px;
       }
 
       .site-footer p {
@@ -312,8 +373,8 @@
     <div class="info-row">
 
       <section class="info-item" aria-label="Introduction one">
-        <h2>2027 Calendar</h2>
-        <p>Enjoy</p>
+        <h2>Happy New Year 2027 Calendar</h2>
+        <p> </p>
       </section>
 
       <section class="info-item" aria-label="Introduction two">
@@ -329,7 +390,7 @@
       <div class="header-links">
 
         <a href="https://example.com" target="_blank" rel="noopener noreferrer">
-          <u>Purchase Now</u>
+          Purchase
         </a>
 
         <a
